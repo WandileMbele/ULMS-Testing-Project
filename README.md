@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎓 Umoja Learning Management System (ULMS) WinForms App
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-purple)
@@ -245,3 +246,7 @@ Software Development Instructor
 # License
 
 This project is developed for **educational and assessment purposes only**.
+=======
+# ULMS-Testing-Project
+SDT621 Formative Assessment 2
+>>>>>>> 4bf7e9abe03c909829ec90f5240717307902e19c
