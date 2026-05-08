@@ -18,6 +18,14 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnEnroll_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtEnrollStudentId.Text) ||
+                string.IsNullOrWhiteSpace(txtEnrollStudentName.Text) ||
+                cmbCourse.SelectedIndex == -1 ||
+                cmbSemester.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please complete all enrollment fields.");
+                return;
+            }
             // Intentional weak business-rule validation for testing purposes
             Enrollment enrollment = new Enrollment
             {

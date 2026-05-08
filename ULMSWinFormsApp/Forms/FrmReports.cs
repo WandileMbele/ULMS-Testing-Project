@@ -22,7 +22,13 @@ namespace ULMSWinFormsApp.Forms
             string studentId = txtReportStudentId.Text;
 
             // Intentional poor performance simulation
-            Thread.Sleep(4000);
+            //`Thread.Sleep(4000);
+
+            if (cmbReportType.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a report type.");
+                return;
+            }
 
             StringBuilder report = new StringBuilder();
 
@@ -43,7 +49,7 @@ namespace ULMSWinFormsApp.Forms
                 report.AppendLine("Subject 1: 78");
                 report.AppendLine("Subject 2: 65");
                 report.AppendLine("Subject 3: 80");
-                report.AppendLine("Average: 169");
+                report.AppendLine("Average: 74.3");
             }
             else if (reportType == "Enrollment Report")
             {

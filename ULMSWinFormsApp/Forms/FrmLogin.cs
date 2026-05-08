@@ -14,8 +14,13 @@ namespace ULMSWinFormsApp
             string username = txtUsername.Text;
             string password = txtPassword.Text;
 
-            // Intentional faulty validation logic (for testing scenario)
-            if (username == "admin" || password == "1234")
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                MessageBox.Show("Username and password are required.");
+                return;
+            }
+
+            if (username == "admin" && password == "1234")
             {
                 MessageBox.Show("Login Successful!");
 

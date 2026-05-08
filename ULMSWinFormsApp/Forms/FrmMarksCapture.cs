@@ -23,12 +23,30 @@ namespace ULMSWinFormsApp.Forms
 
             record.StudentId = txtMarkStudentId.Text;
             record.StudentName = txtMarkStudentName.Text;
-            record.Subject1 = Convert.ToDouble(txtSubject1.Text);
-            record.Subject2 = Convert.ToDouble(txtSubject2.Text);
-            record.Subject3 = Convert.ToDouble(txtSubject3.Text);
+            double sub1, sub2, sub3;
+
+            if (!double.TryParse(txtSubject1.Text, out sub1) ||
+                !double.TryParse(txtSubject2.Text, out sub2) ||
+                !double.TryParse(txtSubject3.Text, out sub3))
+            {
+                MessageBox.Show("Please enter valid numeric marks.");
+                return;
+            }
+
+            record.Subject1 = sub1;
+            record.Subject2 = sub2;
+            record.Subject3 = sub3;
+
+            if (sub1 < 0 || sub1 > 100 ||
+                sub2 < 0 || sub2 > 100 ||
+                sub3 < 0 || sub3 > 100)
+            {
+                MessageBox.Show("Marks must be between 0 and 100.");
+                return;
+            }
 
             // Intentional faulty calculation
-            record.Average = record.Subject1 + record.Subject2 + record.Subject3 / 3;
+            record.Average = (record.Subject1 + record.Subject2 + record.Subject3) / 3;
 
             if (record.Average >= 50)
             {
